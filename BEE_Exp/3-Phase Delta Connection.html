@@ -1,0 +1,198 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3-Phase Delta (Δ–Δ) Connection: Source and Load</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--tx:#1b2330;--mut:#667085;--bd:#d5d9e0;--ac:#0b5cad;--ok:#16794c;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151c;--card:#1a212b;--tx:#e8ecf2;--mut:#9aa6b6;--bd:#2f3946;--ac:#6db3f5;--ok:#5fd09a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10151c;--card:#1a212b;--tx:#e8ecf2;--mut:#9aa6b6;--bd:#2f3946;--ac:#6db3f5;--ok:#5fd09a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 "Segoe UI",system-ui,-apple-system,sans-serif}
+main{max-width:980px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:.2em 0 0}h2{font-size:1rem;margin:0 0 8px}
+.sub{color:var(--mut);margin:2px 0 14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px;margin-bottom:14px}
+svg{width:100%;height:auto;display:block}
+.sm{font:11px "Segoe UI",system-ui,sans-serif;fill:var(--tx)}.hd{font:600 13px "Segoe UI",system-ui,sans-serif;fill:var(--mut)}
+.bx{fill:var(--card);stroke:var(--tx);stroke-width:2}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;align-items:end}
+.ctl label{display:block;font-size:.9rem}.ctl input[type=range]{width:100%}
+button{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:6px 12px;border-radius:6px;cursor:pointer}
+button.on{background:var(--ac);color:#fff;border-color:var(--ac)}button:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.big{font-size:1.6rem;font-weight:600;font-variant-numeric:tabular-nums}.row{display:flex;gap:28px;flex-wrap:wrap}
+.rel{background:var(--bg);border-left:4px solid var(--ac);padding:8px 12px;margin:6px 0;border-radius:4px;font-variant-numeric:tabular-nums}
+.ok{color:var(--ok);font-weight:600}
+canvas{width:100%;display:block}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.85rem;font-variant-numeric:tabular-nums}
+th,td{border:1px solid var(--bd);padding:4px 8px;text-align:center;white-space:nowrap}
+.lg span{display:inline-block;margin-right:14px;font-size:.85rem}.lg i{display:inline-block;width:18px;height:4px;margin-right:5px;vertical-align:middle;border-radius:2px}
+
+h1{margin:0;font-size:1.35rem;color:#fff}.top{background:linear-gradient(90deg,#0b3d7a,#4076e0);color:#fff;padding:12px 16px}.top small{opacity:.85}
+.tabs{display:flex;background:var(--card);border-bottom:1px solid var(--bd);overflow-x:auto}.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:10px 20px;font-weight:600}
+.tabs button.on{color:var(--ac);border-bottom-color:var(--ac);background:none}.pane{display:none}.pane.on{display:block}
+.card>h2,.bar{margin:-14px -14px 12px;padding:8px 14px;background:linear-gradient(90deg,#0b3d7a,#1b6ec2);color:#fff;border-radius:9px 9px 0 0}.bar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center}.bar h2{margin:0;color:#fff}
+.rel{background:#fff6cf;color:#1b2330;border:1.5px solid #f0b429;border-left:6px solid #f0b429;font-weight:600}.rel .ok{color:#16794c}
+.kt td:first-child{font-weight:700;color:var(--ac);white-space:nowrap}.kt td{text-align:left}
+.big{color:var(--ac)}.sm{paint-order:stroke;stroke:var(--card);stroke-width:3px}.pill{display:inline-block;background:#e24b4a;color:#fff;border-radius:5px;padding:0 8px;font-weight:700}
+.fig svg{width:100%;max-width:400px;display:block;margin:0 auto}.cap{color:var(--mut);font-size:.85rem;margin:4px 0 8px;text-align:center}.pane ul{margin:6px 0;padding-left:20px}.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.ol{color:#fff;border:1px solid #fff9;border-radius:6px;padding:4px 12px;text-decoration:none}.pane p{margin:8px 0}
+</style></head><body><header class="top"><div><h1>3-Phase Delta (Δ–Δ) Connection: Source and Load</h1><small>Basic Electrical Engineering virtual lab</small></div><a class="ol" href="https://claude.ai/artifact/CqnzaAYEWpVmNBb1Shh6de" target="_blank" rel="noopener">Open Star experiment</a></header>
+<nav class="tabs"><button data-tab="th">Theory</button><button data-tab="sm" class="on">Simulation</button><button data-tab="ob">Observation</button></nav>
+<main><section class="pane" id="th">
+<div class="card"><h2>Aim</h2><p style="margin:0">BEE experiment 2: a balanced delta-connected source feeds a delta-connected resistive load. Measure line voltage and line current at the source, and phase voltage and phase current at the load.</p></div>
+<div class="card"><h2>1. Why do we use three-phase supply?</h2>
+<p>A <b>single-phase</b> supply has one alternating voltage. The power it delivers pulses and falls to zero twice every cycle. A <b>three-phase</b> supply has three voltages of the same size and frequency, <b>120° apart</b>, so at every instant at least one phase is delivering power.</p>
+<ul><li>Smooth, almost constant power to motors, which also start by themselves.</li><li>About 25% less copper for the same power, so cheaper transmission.</li><li>Two voltages from one system: the line voltage (415 V) for industry and the phase voltage (240 V) for homes.</li></ul></div>
+<div class="card"><h2>2. How is three-phase voltage generated?</h2>
+<div class="g2"><div><div class="fig" id="f1"></div><p class="cap">Three identical coils R, Y, B are fixed 120° apart. A rotating magnet cuts them one after another.</p></div>
+<div><div class="fig" id="f2"></div><p class="cap">The three induced voltages are shifted by 120°. Order: R, then Y, then B (phase sequence RYB).</p></div></div>
+<div class="rel">v<sub>R</sub> = V<sub>m</sub> sin ωt &nbsp; v<sub>Y</sub> = V<sub>m</sub> sin(ωt − 120°) &nbsp; v<sub>B</sub> = V<sub>m</sub> sin(ωt − 240°)</div>
+<p>At every instant v<sub>R</sub> + v<sub>Y</sub> + v<sub>B</sub> = 0. This is why a balanced system needs no current in the neutral wire.</p></div>
+<div class="card"><h2>3. Basic terms</h2><div class="tw"><table class="kt"><tr><td>Phase</td><td>One winding of the source or one element (impedance Z) of the load.</td></tr><tr><td>Line</td><td>One of the three wires R, Y, B joining source and load.</td></tr><tr><td>Neutral (N)</td><td>The common point of a star connection.</td></tr><tr><td>V<sub>ph</sub>, I<sub>ph</sub></td><td>Voltage across, and current through, <b>one phase element</b>.</td></tr><tr><td>V<sub>L</sub>, I<sub>L</sub></td><td>Voltage <b>between two lines</b>, and current <b>in a line wire</b>.</td></tr><tr><td>Balanced load</td><td>The same Z in all three phases, so all phase currents are equal in size.</td></tr></table></div></div>
+<div class="card"><h2>4. Star (Y) connection</h2>
+<div class="g2"><div><div class="fig" id="f3"></div></div><div><div class="fig" id="f4"></div></div></div>
+<p>One end of each phase is joined at the neutral N. The other ends go to the lines R, Y, B.</p>
+<ul><li><b>Current:</b> the line wire is in series with its phase, so <b>I<sub>L</sub> = I<sub>ph</sub></b>.</li><li><b>Voltage:</b> a phase is between a line and N, so V<sub>ph</sub> = V<sub>RN</sub> = V<sub>YN</sub> = V<sub>BN</sub>. The line voltage is the phasor difference V<sub>RY</sub> = V<sub>RN</sub> − V<sub>YN</sub>.</li></ul>
+<p>From the phasor diagram (right), the two phase voltages are 120° apart, so V<sub>RY</sub> = 2 V<sub>ph</sub> cos 30° = √3 V<sub>ph</sub>, and it leads V<sub>RN</sub> by 30°.</p>
+<div class="g2"><div class="rel">V<sub>L</sub> = √3 × V<sub>ph</sub></div><div class="rel">I<sub>L</sub> = I<sub>ph</sub></div></div></div>
+<div class="card"><h2>5. Delta (Δ) connection</h2>
+<div class="g2"><div><div class="fig" id="f5"></div></div><div><div class="fig" id="f6"></div></div></div>
+<p>The end of one phase is joined to the start of the next, forming a closed triangle. Each corner is a line terminal. There is no neutral.</p>
+<ul><li><b>Voltage:</b> each phase is connected directly between two lines, so <b>V<sub>L</sub> = V<sub>ph</sub></b>.</li><li><b>Current:</b> at a corner the line current splits into two phase currents: I<sub>R</sub> = I<sub>RY</sub> − I<sub>BR</sub>.</li></ul>
+<p>From the phasor diagram (right), the two phase currents are 120° apart, so I<sub>R</sub> = 2 I<sub>ph</sub> cos 30° = √3 I<sub>ph</sub>, and it lags I<sub>RY</sub> by 30°.</p>
+<div class="g2"><div class="rel">V<sub>L</sub> = V<sub>ph</sub></div><div class="rel">I<sub>L</sub> = √3 × I<sub>ph</sub></div></div></div>
+<div class="card"><h2>6. Star and delta compared</h2><div class="tw"><table><thead><tr><th></th><th>Star (Y)</th><th>Delta (Δ)</th></tr></thead><tbody>
+<tr><td>Voltage across one phase</td><td>V<sub>L</sub>/√3</td><td>V<sub>L</sub></td></tr><tr><td>Phase current</td><td>V<sub>L</sub>/(√3 Z)</td><td>V<sub>L</sub>/Z</td></tr><tr><td>Line current</td><td>= I<sub>ph</sub></td><td>√3 I<sub>ph</sub></td></tr><tr><td>Neutral available</td><td>Yes (4-wire)</td><td>No (3-wire)</td></tr><tr><td>Power for the same Z and V<sub>L</sub></td><td>P</td><td>3P</td></tr></tbody></table></div></div>
+<div class="card"><h2>7. Three-phase power</h2>
+<div class="g2"><div class="fig" id="f7"></div><div><p>Each phase gives V<sub>ph</sub> I<sub>ph</sub> cos φ, so the total is P = 3 V<sub>ph</sub> I<sub>ph</sub> cos φ. Substituting V<sub>ph</sub> and I<sub>ph</sub> in terms of V<sub>L</sub> and I<sub>L</sub> gives the <b>same result for star and delta</b>:</p>
+<div class="rel">P = √3 V<sub>L</sub> I<sub>L</sub> cos φ (W)</div><div class="rel">Q = √3 V<sub>L</sub> I<sub>L</sub> sin φ (VAR)</div><div class="rel">S = √3 V<sub>L</sub> I<sub>L</sub> (VA)</div><p>Here φ is the angle between V<sub>ph</sub> and I<sub>ph</sub> (not between line quantities). For a resistive load cos φ = 1, so P = S.</p></div></div></div>
+<div class="card"><h2>8. Worked examples (V<sub>L</sub> = 415 V, R = 50 Ω per phase)</h2><div class="g2">
+<div><b>Star load</b><div class="rel">V<sub>ph</sub> = 415/√3 = 239.6 V</div><div class="rel">I<sub>ph</sub> = I<sub>L</sub> = 239.6/50 = 4.79 A</div><div class="rel">P = 3 × 239.6 × 4.79 ≈ 3.44 kW</div></div>
+<div><b>Delta load</b><div class="rel">V<sub>ph</sub> = V<sub>L</sub> = 415 V</div><div class="rel">I<sub>ph</sub> = 415/50 = 8.3 A, I<sub>L</sub> = √3 × 8.3 = 14.38 A</div><div class="rel">P = 3 × 415 × 8.3 ≈ 10.33 kW (3 × star)</div></div></div>
+<p style="margin-bottom:0">Set the same values in the Simulation tab and compare your readings.</p></div>
+<div class="card"><h2>9. Remember</h2><ul style="margin:0"><li>Star: V<sub>L</sub> = √3 V<sub>ph</sub>, I<sub>L</sub> = I<sub>ph</sub>. Delta: V<sub>L</sub> = V<sub>ph</sub>, I<sub>L</sub> = √3 I<sub>ph</sub>.</li><li>Common mistake: using V<sub>L</sub> as the voltage across a star phase. It is V<sub>L</sub>/√3.</li><li>Common mistake: using the line angle for cos φ. Use the angle across one phase.</li><li>The √3 comes from the 120° spacing: 2 cos 30° = √3.</li></ul></div>
+</section><section class="pane on" id="sm">
+<div class="card"><svg id="ck" viewBox="0 0 800 330" role="img" aria-label="Three phase circuit diagram"></svg>
+<div class="lg"><span><i style="background:#e24b4a"></i>R phase</span><span><i style="background:#c99700"></i>Y phase</span><span><i style="background:#378add"></i>B phase</span><span>Moving dots = instantaneous current direction</span></div></div>
+
+<div class="card ctl">
+<label>Line voltage V<sub>L</sub>: <b id="vlv">415</b> V<input type="range" id="vl" min="100" max="440" step="5" value="415"></label>
+<label>Load resistance per phase R: <b id="rv">50</b> Ω<input type="range" id="rr" min="10" max="200" step="5" value="50"></label>
+<label>Animation speed<input type="range" id="sp" min="0.2" max="3" step="0.1" value="1"></label>
+<div><button id="pz">Pause</button></div></div>
+
+<div class="g2">
+<div class="card"><h2>Source side (measured at the lines)</h2><div class="row">
+<div>Line voltage V<sub>L</sub><div class="big" id="cVL"></div></div><div>Line current I<sub>L</sub><div class="big" id="cIL"></div></div></div></div>
+<div class="card"><h2>Load side (measured across one load element)</h2><div class="row">
+<div>Phase voltage V<sub>ph</sub><div class="big" id="cVp"></div></div><div>Phase current I<sub>ph</sub><div class="big" id="cIp"></div></div></div></div></div>
+
+<div class="card"><h2>What the numbers show</h2><div id="rel"></div><p style="margin:8px 0 0;color:var(--mut)">In a delta connection each load element is connected directly between two lines, so it sees the full line voltage (V<sub>ph</sub> = V<sub>L</sub>). Each line current splits into two phase currents at a corner, and their phasor difference gives I<sub>L</sub> = √3 I<sub>ph</sub>.</p></div>
+
+<div class="card"><div class="bar"><h2>Waveforms and phasors (animated, slowed down)</h2>
+<div><button data-v="v" class="on">Voltages</button> <button data-v="i">Currents</button></div></div>
+<div class="g2"><div><canvas id="wv" style="height:260px"></canvas><div style="color:var(--mut);font-size:.85rem">Solid = phase quantities, dashed black = line quantity. Vertical marker = now.</div></div>
+<div><canvas id="ph" style="height:260px"></canvas><div style="color:var(--mut);font-size:.85rem">Height of each arrow above the horizontal axis = value on the waveform.</div></div></div></div>
+
+</section><section class="pane" id="ob"><div class="card"><h2>Procedure</h2><ol style="margin:0;padding-left:20px"><li>Open the Simulation tab and set V<sub>L</sub> = 415 V and R = 50 Ω.</li><li>Note the source side readings: V<sub>L</sub> and I<sub>L</sub>.</li><li>Note the load side readings: V<sub>ph</sub> and I<sub>ph</sub>.</li><li>Press "Add reading" in the table below. Repeat for at least 4 different V<sub>L</sub> or R values.</li><li>Calculate the ratios V<sub>L</sub>/V<sub>ph</sub> and I<sub>L</sub>/I<sub>ph</sub> and compare them with the theory (1 or √3 = 1.732).</li></ol></div><div class="card"><div class="bar"><h2>Observation table</h2>
+<div><button id="ad">Add reading</button> <button id="cl">Clear</button></div></div>
+<div class="tw"><table><thead><tr><th>#</th><th>R (Ω)</th><th>V<sub>L</sub> (V)</th><th>I<sub>L</sub> (A)</th><th>V<sub>ph</sub> (V)</th><th>I<sub>ph</sub> (A)</th><th>V<sub>L</sub>/V<sub>ph</sub></th><th>I<sub>L</sub>/I<sub>ph</sub></th><th>P (W)</th></tr></thead><tbody id="tb"></tbody></table></div>
+<p style="color:var(--mut);font-size:.85rem;margin:8px 0 0">Result: the ratios stay constant for every reading. Change V<sub>L</sub> or R, then press "Add reading". Ideal balanced 3-phase 50 Hz supply with a resistive load; values are RMS.</p></div>
+</section></main>
+<script>
+const MODE='delta',star=MODE==='star',S3=Math.sqrt(3),SQ=Math.SQRT2,COL=['#e24b4a','#c99700','#378add'],NM=['R','Y','B'];
+let VL=415,R=50,t=0,spd=1,paused=false,view='v',rows=0;const $=id=>document.getElementById(id),f=(x,d=1)=>x.toFixed(d);
+const calc=()=>{const Vp=star?VL/S3:VL,Ip=Vp/R;return{Vp,Ip,IL:star?Ip:S3*Ip,P:3*Vp*Ip}};
+const Y=[70,180,290];
+function build(){
+ const zz=(x1,y1,x2,y2)=>{const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,a=.3*L,b=.7*L,n=6,p=[[x1,y1],[x1+ux*a,y1+uy*a]];
+  for(let i=0;i<n;i++){const s=a+(b-a)*(i+.5)/n,o=(i%2?-9:9);p.push([x1+ux*s-uy*o,y1+uy*s+ux*o])}p.push([x1+ux*b,y1+uy*b],[x2,y2]);
+  return `<polyline points="${p.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')}" fill="none" stroke="var(--tx)" stroke-width="2.5" stroke-linejoin="round"/>`};
+ const dt=(x,y)=>`<circle cx="${x}" cy="${y}" r="5" fill="var(--tx)"/>`,tx=(id,x,y,a)=>`<text id="${id}" x="${x}" y="${y}" text-anchor="${a}" class="sm"></text>`;
+ let s='<defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker></defs>';
+ s+=`<circle cx="70" cy="180" r="34" fill="var(--card)" stroke="var(--tx)" stroke-width="3"/><path d="M50 180q10-20 20 0t20 0" fill="none" stroke="var(--tx)" stroke-width="3"/><line x1="104" y1="180" x2="130" y2="180" stroke="var(--tx)" stroke-width="3"/><line x1="130" y1="70" x2="130" y2="290" stroke="var(--tx)" stroke-width="3"/>`;
+ s+=`<text x="70" y="234" text-anchor="middle" class="sm" style="font-weight:700">Three-Phase Source</text><text id="srcv" x="70" y="249" text-anchor="middle" class="sm"></text><text x="70" y="264" text-anchor="middle" class="sm" style="fill:var(--mut)">${MODE}-connected</text>`;
+ const xe=star?[640,520,640]:[700,500,700];
+ Y.forEach((y,i)=>{s+=`<line x1="130" y1="${y}" x2="${xe[i]}" y2="${y}" stroke="${COL[i]}" stroke-opacity=".4" stroke-width="5"/><line id="fw${i}" x1="130" y1="${y}" x2="${xe[i]}" y2="${y}" stroke="${COL[i]}" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round"/>`+dt(130,y)+
+  `<rect x="150" y="${y-14}" width="32" height="28" rx="7" fill="${COL[i]}"/><text x="166" y="${y+6}" text-anchor="middle" style="font:700 16px system-ui;fill:#fff">${NM[i]}</text><text id="ic${i}" x="196" y="${y-10}" style="font:600 12px system-ui;fill:${COL[i]}"></text>`});
+ if(star){s+=zz(640,70,640,180)+zz(520,180,640,180)+zz(640,290,640,180)+dt(640,180)+`<text x="652" y="204" class="sm" style="font-weight:700">N'</text>`+
+  tx('lv0',656,118,'start')+tx('li0',656,134,'start')+tx('lv1',580,155,'middle')+tx('li1',580,212,'middle')+tx('lv2',656,230,'start')+tx('li2',656,246,'start');
+ }else{s+=zz(700,70,500,180)+zz(500,180,700,290)+zz(700,290,700,70)+dt(700,70)+dt(500,180)+dt(700,290)+
+  tx('lv0',596,98,'end')+tx('li0',596,112,'end')+tx('lv1',596,264,'end')+tx('li1',596,278,'end')+tx('lv2',714,172,'start')+tx('li2',714,188,'start');}
+ s+=`<text x="${star?520:500}" y="26" class="hd">BALANCED LOAD (${MODE})</text>`;
+ [[290,70,180,'RY',130],[370,180,290,'YB',240],[450,70,290,'BR',130]].forEach(([x,a,b,n,ty],i)=>{
+  s+=`<line x1="${x}" y1="${a+3}" x2="${x}" y2="${b-3}" stroke="var(--mut)" stroke-width="1.5" marker-start="url(#ar)" marker-end="url(#ar)"/>`+tx('vl'+i,x+6,ty,'start')});
+ $('ck').innerHTML=s}
+const LN=['RY','YB','BR'],LD=star?NM:LN;
+function update(){const c=calc();
+ for(let i=0;i<3;i++){$('ic'+i).textContent=`I${NM[i]} = ${f(c.IL,2)} A`;$('vl'+i).textContent=`V${LN[i]} = ${f(VL,0)} V`;
+  $('lv'+i).textContent=`Vph = ${f(c.Vp)} V`;$('li'+i).textContent=`Iph = ${f(c.Ip,2)} A`}
+ $('cVL').textContent=f(VL,0)+' V';$('cIL').textContent=f(c.IL,2)+' A';$('cVp').textContent=f(c.Vp)+' V';$('cIp').textContent=f(c.Ip,2)+' A';
+ $('srcv').textContent=`(${f(VL,0)} V, 50 Hz)`;$('vlv').textContent=VL;$('rv').textContent=R;
+ $('rel').innerHTML=star?
+ `<div class="rel">V<sub>L</sub> = √3 × V<sub>ph</sub> &nbsp;→&nbsp; √3 × ${f(c.Vp)} = <b>${f(S3*c.Vp)} V</b> <span class="ok">✓</span></div><div class="rel">I<sub>L</sub> = I<sub>ph</sub> &nbsp;→&nbsp; ${f(c.IL,2)} A = ${f(c.Ip,2)} A <span class="ok">✓</span></div><div class="rel">V<sub>RY</sub> leads V<sub>RN</sub> by 30°. Power P = 3 V<sub>ph</sub> I<sub>ph</sub> = √3 V<sub>L</sub> I<sub>L</sub> = <b>${f(c.P,0)} W</b></div>`:
+ `<div class="rel">V<sub>L</sub> = V<sub>ph</sub> &nbsp;→&nbsp; ${f(VL,0)} V = ${f(c.Vp,0)} V <span class="ok">✓</span></div><div class="rel">I<sub>L</sub> = √3 × I<sub>ph</sub> &nbsp;→&nbsp; √3 × ${f(c.Ip,2)} = <b>${f(S3*c.Ip,2)} A</b> <span class="ok">✓</span></div><div class="rel">I<sub>R</sub> lags I<sub>RY</sub> by 30°. Power P = 3 V<sub>ph</sub> I<sub>ph</sub> = √3 V<sub>L</sub> I<sub>L</sub> = <b>${f(c.P,0)} W</b></div>`}
+function setOf(){const c=calc(),v=view==='v';let m,n,ph=[0,-120,120],ln=null;
+ if(star){if(v){m=c.Vp*SQ;n=['VRN','VYN','VBN'];ln={n:'VRY',m:S3*m,p:30,a:1,b:0}}else{m=c.Ip*SQ;n=['IR','IY','IB']}}
+ else{ph=[30,-90,150];if(v){m=VL*SQ;n=['VRY','VYB','VBR']}else{m=c.Ip*SQ;n=['IRY','IYB','IBR'];ln={n:'IR',m:S3*m,p:0,a:2,b:0}}}
+ return{m,n,ph,ln,u:v?'V':'A'}}
+let TX='#000',MU='#888';
+function arrow(g,x1,y1,x2,y2,c,w,d){g.strokeStyle=c;g.fillStyle=c;g.lineWidth=w;g.setLineDash(d||[]);g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();g.setLineDash([]);
+ const a=Math.atan2(y2-y1,x2-x1),h=9*w/2+4;g.beginPath();g.moveTo(x2,y2);g.lineTo(x2-h*Math.cos(a-.4),y2-h*Math.sin(a-.4));g.lineTo(x2-h*Math.cos(a+.4),y2-h*Math.sin(a+.4));g.closePath();g.fill()}
+function wave(S){const cv=$('wv'),g=cv.getContext('2d'),W=cv.width,H=cv.height,d=devicePixelRatio||1,pd=30*d,P4=4*Math.PI;
+ g.clearRect(0,0,W,H);g.font=`${11*d}px system-ui`;
+ const ym=Math.max(S.m,S.ln?S.ln.m:0)*1.15,X=a=>pd+a/P4*(W-2*pd),Yv=v=>H/2-v/ym*(H/2-pd);
+ g.strokeStyle=MU;g.lineWidth=d;g.beginPath();g.moveTo(pd,H/2);g.lineTo(W-pd,H/2);g.stroke();g.fillStyle=MU;
+ for(let k=0;k<=4;k++)g.fillText(k?k+'π':'0',X(k*Math.PI)-5*d,H/2+14*d);g.fillText('ωt',W-pd+4*d,H/2+4*d);
+ const cu=S.ph.map((p,i)=>({m:S.m,p,c:COL[i]}));if(S.ln)cu.push({m:S.ln.m,p:S.ln.p,c:TX,dash:1});
+ cu.forEach(q=>{g.strokeStyle=q.c;g.lineWidth=(q.dash?2.5:2)*d;g.setLineDash(q.dash?[6*d,5*d]:[]);g.beginPath();
+  for(let x=0;x<=240;x++){const a=x/240*P4,y=Yv(q.m*Math.sin(a+q.p*Math.PI/180));x?g.lineTo(X(a),y):g.moveTo(X(a),y)}g.stroke()});
+ g.setLineDash([]);const a=t%P4;g.strokeStyle=MU;g.lineWidth=d;g.beginPath();g.moveTo(X(a),pd/2);g.lineTo(X(a),H-pd/2);g.stroke();
+ cu.forEach(q=>{g.fillStyle=q.c;g.beginPath();g.arc(X(a),Yv(q.m*Math.sin(a+q.p*Math.PI/180)),4*d,0,7);g.fill()});
+ g.fillStyle=TX;g.fillText(`Phase ${S.u} (RMS) = ${f(S.m/SQ,S.u==='A'?2:1)}`+(S.ln?`   Line ${S.u} (RMS) = ${f(S.ln.m/SQ,S.u==='A'?2:1)}`:''),pd,14*d)}
+function phasor(S){const cv=$('ph'),g=cv.getContext('2d'),W=cv.width,H=cv.height,d=devicePixelRatio||1,cx=W/2,cy=H/2;g.clearRect(0,0,W,H);g.font=`${12*d}px system-ui`;g.textAlign='center';
+ const mx=Math.max(S.m,S.ln?S.ln.m:0),k=Math.min(W,H)*.36/mx,tip=(m,p)=>{const a=t+p*Math.PI/180;return[cx+m*k*Math.cos(a),cy-m*k*Math.sin(a)]};
+ g.strokeStyle=MU;g.lineWidth=d;g.setLineDash([3*d,4*d]);g.beginPath();g.arc(cx,cy,mx*k,0,7);g.stroke();g.setLineDash([]);
+ g.beginPath();g.moveTo(cx-mx*k-10*d,cy);g.lineTo(cx+mx*k+10*d,cy);g.stroke();
+ const lab=(x,y,s,c)=>{const dx=x-cx,dy=y-cy,r=Math.hypot(dx,dy)||1;g.fillStyle=c;g.fillText(s,x+dx/r*18*d,y+dy/r*14*d)};
+ const T=S.ph.map(p=>tip(S.m,p));
+ if(S.ln){const A=T[S.ln.a],B=T[S.ln.b];arrow(g,A[0],A[1],B[0],B[1],MU,1.2*d,[4*d,3*d])}
+ T.forEach((p,i)=>{arrow(g,cx,cy,p[0],p[1],COL[i],3*d);lab(p[0],p[1],S.n[i],COL[i])});
+ if(S.ln){const L=tip(S.ln.m,S.ln.p);arrow(g,cx,cy,L[0],L[1],TX,2.5*d,[7*d,5*d]);lab(L[0],L[1],S.ln.n,TX)}}
+function frame(dt){const c=calc(),fac=.5+Math.min(c.IL,20)/10;
+ for(let i=0;i<3;i++){const ph=[0,-120,120][i]*Math.PI/180;fw[i]-=Math.sin(t+ph)*dt*45*fac;$('fw'+i).setAttribute('stroke-dashoffset',fw[i])}
+ const cs=getComputedStyle(document.body);TX=cs.color;MU=getComputedStyle(document.documentElement).getPropertyValue('--mut').trim()||'#888';
+ const S=setOf();wave(S);phasor(S)}
+const fw=[0,0,0];
+function rs(){['wv','ph'].forEach(i=>{const c=$(i),d=devicePixelRatio||1;c.width=c.clientWidth*d;c.height=c.clientHeight*d})}
+let last=performance.now();
+function loop(n){const dt=Math.min(.05,(n-last)/1000);last=n;if(!paused)t+=dt*1.2*spd;frame(dt);requestAnimationFrame(loop)}
+$('vl').oninput=e=>{VL=+e.target.value;update()};$('rr').oninput=e=>{R=+e.target.value;update()};$('sp').oninput=e=>spd=+e.target.value;
+$('pz').onclick=e=>{paused=!paused;e.target.textContent=paused?'Resume':'Pause'};
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{view=b.dataset.v;document.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('on',x===b))});
+$('ad').onclick=()=>{const c=calc();rows++;$('tb').insertAdjacentHTML('beforeend',`<tr><td>${rows}</td><td>${R}</td><td>${f(VL,0)}</td><td>${f(c.IL,2)}</td><td>${f(c.Vp)}</td><td>${f(c.Ip,2)}</td><td>${f(VL/c.Vp,3)}</td><td>${f(c.IL/c.Ip,3)}</td><td>${f(c.P,0)}</td></tr>`)};
+$('cl').onclick=()=>{rows=0;$('tb').innerHTML=''};
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.tab));scrollTo(0,0);rs()});function figs(){
+ const tx=(x,y,s,c,a,f)=>`<text x="${x}" y="${y}" text-anchor="${a||'middle'}" style="font:${f||'12px'} system-ui;fill:${c||'var(--tx)'}">${s}</text>`;
+ const ar=(x1,y1,x2,y2,c,w,d)=>{c=c||'var(--tx)';w=w||2;const a=Math.atan2(y2-y1,x2-x1),h=8+w;return `<line x1="${x1}" y1="${y1}" x2="${x2-4*Math.cos(a)}" y2="${y2-4*Math.sin(a)}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''}/><polygon points="${x2},${y2} ${x2-h*Math.cos(a-.4)},${y2-h*Math.sin(a-.4)} ${x2-h*Math.cos(a+.4)},${y2-h*Math.sin(a+.4)}" fill="${c}"/>`};
+ const zg=(x1,y1,x2,y2)=>{const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,a=.25*L,b=.75*L,p=[[x1,y1],[x1+ux*a,y1+uy*a]];for(let i=0;i<6;i++){const s=a+(b-a)*(i+.5)/6,o=i%2?-7:7;p.push([x1+ux*s-uy*o,y1+uy*s+ux*o])}p.push([x1+ux*b,y1+uy*b],[x2,y2]);return `<polyline points="${p.map(q=>q.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="var(--tx)" stroke-width="2.5" stroke-linejoin="round"/>`};
+ const tm=(x,y,i)=>`<circle cx="${x}" cy="${y}" r="13" fill="${COL[i]}"/>`+tx(x,y+5,NM[i],'#fff','middle','700 14px');
+ const put=(id,vb,s)=>$(id).innerHTML=`<svg viewBox="${vb}">${s}</svg>`;
+ const pt=(a,r,cx,cy)=>[cx+r*Math.cos(a*Math.PI/180),cy-r*Math.sin(a*Math.PI/180)];
+ let s='<circle cx="130" cy="110" r="88" fill="none" stroke="var(--mut)" stroke-width="2" stroke-dasharray="5 4"/>';
+ [90,210,330].forEach((a,i)=>{const[x,y]=pt(a,88,130,110);s+=`<rect x="${x-17}" y="${y-13}" width="34" height="26" rx="5" fill="${COL[i]}"/>`+tx(x,y+5,NM[i],'#fff','middle','700 14px')});
+ s+='<g transform="translate(130,110) rotate(-30)"><rect x="-12" y="-46" width="24" height="46" fill="#e24b4a"/><rect x="-12" y="0" width="24" height="46" fill="#378add"/>'+tx(0,-24,'N','#fff','middle','700 14px')+tx(0,30,'S','#fff','middle','700 14px')+'</g>'+tx(130,222,'Rotating magnet ↻ and fixed coils');put('f1','0 0 260 232',s);
+ const X=a=>40+a/360*440,Yv=(a,p)=>100-70*Math.sin((a+p)*Math.PI/180);s='<line x1="40" y1="100" x2="490" y2="100" stroke="var(--mut)"/>';
+ [0,-120,120].forEach((p,i)=>{let d='';for(let a=0;a<=360;a+=5)d+=(a?'L':'M')+X(a).toFixed(1)+' '+Yv(a,p).toFixed(1);s+=`<path d="${d}" fill="none" stroke="${COL[i]}" stroke-width="2.5"/>`});
+ [0,120,240,360].forEach(a=>s+=tx(X(a),188,a+'°','var(--mut)'));s+=ar(X(90),28,X(210),28,'var(--mut)',1.5)+ar(X(210),28,X(90),28,'var(--mut)',1.5)+tx(X(150),20,'120°','var(--mut)')+ar(X(210),28,X(330),28,'var(--mut)',1.5)+ar(X(330),28,X(210),28,'var(--mut)',1.5)+tx(X(270),20,'120°','var(--mut)')+tx(500,128,'ωt','var(--mut)','start');put('f2','0 0 520 200',s);
+ const N=[165,140],T=[[165,34],[251,190],[79,190]],e=(i,k)=>{const dx=T[i][0]-N[0],dy=T[i][1]-N[1],L=Math.hypot(dx,dy),u=[dx/L,dy/L];return k?[T[i][0]-15*u[0],T[i][1]-15*u[1]]:[N[0]+6*u[0],N[1]+6*u[1]]};
+ s='';T.forEach((p,i)=>{s+=zg(...e(i,0),...e(i,1))+tm(p[0],p[1],i)});
+ s+=`<circle cx="165" cy="140" r="5" fill="var(--tx)"/>`+tx(152,136,'N','var(--tx)','end','700 14px')+tx(180,92,'Vph',COL[0],'start','600 13px')+tx(218,150,'Vph',COL[1],'start','600 13px')+tx(112,150,'Vph',COL[2],'end','600 13px')+tx(188,24,'IL=Iph','var(--tx)','start','600 12px')+tx(270,196,'IL','var(--tx)','start','600 12px')+tx(60,196,'IL','var(--tx)','end','600 12px')+`<line x1="182" y1="44" x2="238" y2="146" stroke="var(--mut)" stroke-dasharray="5 4" stroke-width="1.5"/>`+tx(226,92,'VL','var(--mut)','start','600 13px');put('f3','0 0 330 230',s);
+ const cx=170,cy=170,L=90,h=78;s=ar(cx,cy,cx,cy-L,COL[0],3)+ar(cx,cy,cx+h,cy+45,COL[1],3)+ar(cx,cy,cx-h,cy+45,COL[2],3)+ar(cx,cy,cx-h,cy-45,COL[1],1.5,'5 4')+`<line x1="${cx}" y1="${cy-L}" x2="${cx-h}" y2="${cy-L-45}" stroke="var(--mut)" stroke-dasharray="3 3"/><line x1="${cx-h}" y1="${cy-45}" x2="${cx-h}" y2="${cy-L-45}" stroke="var(--mut)" stroke-dasharray="3 3"/>`+ar(cx,cy,cx-h,cy-L-45,'var(--tx)',3,'7 4')+tx(cx+8,cy-L+4,'VRN',COL[0],'start','600 12px')+tx(cx+h+4,cy+66,'VYN',COL[1],'middle','600 12px')+tx(cx-h-4,cy+66,'VBN',COL[2],'middle','600 12px')+tx(cx-h-8,cy-38,'−VYN',COL[1],'end','600 12px')+tx(cx-h-6,cy-L-48,'VRY = VRN − VYN','var(--tx)','start','700 12px')+tx(cx-26,cy-100,'30°','var(--mut)');put('f4','0 0 340 260',s);
+ s='';const Q=[[165,34],[251,190],[79,190]];[[0,1],[1,2],[2,0]].forEach(([a,b])=>{const dx=Q[b][0]-Q[a][0],dy=Q[b][1]-Q[a][1],l=Math.hypot(dx,dy),u=[dx/l,dy/l];s+=zg(Q[a][0]+15*u[0],Q[a][1]+15*u[1],Q[b][0]-15*u[0],Q[b][1]-15*u[1])});
+ Q.forEach((p,i)=>s+=tm(p[0],p[1],i));s+=tx(224,98,'Vph = VL',COL[0],'start','600 12px')+tx(165,222,'Vph = VL',COL[1],'middle','600 12px')+tx(106,98,'Vph = VL',COL[2],'end','600 12px')+tx(188,24,'IL','var(--tx)','start','600 12px')+tx(270,196,'IL','var(--tx)','start','600 12px')+tx(60,196,'IL','var(--tx)','end','600 12px')+tx(165,120,'Iph in each side','var(--mut)','middle','12px');put('f5','0 0 330 230',s);
+ const c2=110,d=78;s=ar(c2,cy,c2+d,cy-45,COL[0],3)+ar(c2,cy,c2-d,cy-45,COL[2],3)+ar(c2,cy,c2,cy+L,COL[1],3)+ar(c2,cy,c2+d,cy+45,COL[2],1.5,'5 4')+`<line x1="${c2+d}" y1="${cy-45}" x2="${c2+2*d}" y2="${cy}" stroke="var(--mut)" stroke-dasharray="3 3"/><line x1="${c2+d}" y1="${cy+45}" x2="${c2+2*d}" y2="${cy}" stroke="var(--mut)" stroke-dasharray="3 3"/>`+ar(c2,cy,c2+2*d,cy,'var(--tx)',3,'7 4')+tx(c2+d+4,cy-52,'IRY',COL[0],'start','600 12px')+tx(c2-d-4,cy-52,'IBR',COL[2],'end','600 12px')+tx(c2+8,cy+L+14,'IYB',COL[1],'start','600 12px')+tx(c2+d+6,cy+62,'−IBR',COL[2],'start','600 12px')+tx(c2+2*d+6,cy+4,'IR = IRY − IBR','var(--tx)','start','700 12px')+tx(c2+34,cy-12,'30°','var(--mut)');put('f6','0 0 340 270',s);
+ s=ar(40,170,240,170,'var(--ac)',3)+ar(240,170,240,50,'#e24b4a',3)+ar(40,170,240,50,'#16794c',3)+tx(140,192,'P (kW), active','var(--ac)','middle','700 13px')+tx(250,115,'Q (kVAR)','#e24b4a','start','700 13px')+tx(120,100,'S (kVA)','#16794c','end','700 13px')+tx(78,164,'φ','var(--tx)','middle','14px')+`<path d="M70 170A30 30 0 0 0 63 152" fill="none" stroke="var(--tx)"/>`+tx(140,30,'S² = P² + Q²   cos φ = P/S','var(--mut)');put('f7','0 0 340 210',s)}
+addEventListener('resize',rs);build();update();figs();rs();requestAnimationFrame(loop);
+</script></body></html>
